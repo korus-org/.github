@@ -91,7 +91,7 @@ def subnet(x1, y1, x2, y2, name, title, color, fill):
 
 # --- 제목 ---
 text(40, 62, "KORUS 시스템 아키텍처", 34, weight=800)
-text(40, 92, "Terraform · 배포 워크플로 · Compose 코드 기준", 16, SUB)
+text(40, 92, "Terraform · 배포 워크플로 · Compose 코드 기준 (점선은 예정 기능)", 16, SUB)
 
 # --- AWS, VPC, 가용 영역 ---
 box(400, 118, 1896, 1312, "#232F3E", "#FBFCFE", 2, r=8)
@@ -120,16 +120,23 @@ out.append(
 text(112, 185, "사용자 브라우저", 16, weight=700)
 text(112, 206, "HTTPS 접속", 13.5, SUB)
 
-box(40, 330, 310, 474, "#111827", width=2)
-icon("vercel", 56, 346, 32)
-text(100, 368, "Vercel", 17, weight=700)
-pill(222, 344, "운영 중", LIVE, 74)
-text(56, 403, "React 웹 화면 (시연용)", 14, SUB)
-icon("react", 56, 420, 36)
-icon("vitejs", 106, 420, 36)
+box(40, 300, 310, 425, "#111827", width=2)
+icon("vercel", 56, 314, 32)
+text(100, 336, "Vercel", 17, weight=700)
+pill(222, 314, "운영 중", LIVE, 74)
+text(56, 367, "React 웹 화면 (시연용)", 14, SUB)
+icon("react", 56, 378, 36)
+icon("vitejs", 106, 378, 36)
 
-card(40, 600, 310, 690, "naver", "NAVER CLOVA OCR", "사진 글자 · 수치 추출", size=34)
-card(40, 880, 310, 970, "discord", "Discord", "서버 장애 · 복구 알림", "배포 결과 알림", size=42)
+for y1, name, title, note, state in (
+    (446, "raspberrypi", "라즈베리 파이", "현장 온습도 측정", "추가 예정"),
+    (570, "claude", "Claude API", "RAG (LLM)", "연동 예정"),
+    (664, "openai", "OpenAI API", "ChatGPT · RAG (LLM)", "연동 예정"),
+):
+    card(40, y1, 310, y1 + 80, name, title, note, stroke=PLAN, size=36)
+    pill(220, y1 + 10, state, PLAN, 78)
+card(40, 768, 310, 848, "naver", "NAVER CLOVA OCR", "사진 글자 · 수치 추출", size=34)
+card(40, 890, 310, 980, "discord", "Discord", "서버 장애 · 복구 알림", "배포 결과 알림", size=42)
 box(40, 1174, 310, 1312, "#CBD5E1")
 icon("githubactions", 54, 1188, 42)
 text(110, 1206, "GitHub · Actions", 16, weight=700)
@@ -154,12 +161,14 @@ card(620, 1204, 930, 1290, "aws-iam", "IAM · GitHub OIDC", "단기 자격 증�
 # --- 연결: 진입 ---
 arrow((310, 187), (620, 187))
 label(360, 179, "DNS 조회")
-arrow((175, 235), (175, 330))
-label(175, 288, "www.korusrag.me")
-arrow((310, 215), (350, 215), (350, 390), (415, 390))
+arrow((175, 235), (175, 300))
+label(175, 272, "www.korusrag.me")
+arrow((310, 215), (350, 215), (350, 382), (415, 382))
 label(350, 300, "HTTPS")
-arrow((310, 432), (415, 432), color=PLAN, dash="8 6")
-label(318, 455, "API 연동 예정", PLAN, "start")
+arrow((310, 408), (415, 408), color=PLAN, dash="8 6")
+label(316, 429, "API 연동 예정", PLAN, "start")
+arrow((310, 478), (415, 478), color=PLAN, dash="8 6")
+label(316, 469, "측정값 전송", PLAN, "start")
 arrow((485, 408), (530, 408))
 arrow((755, 228), (755, 375))
 label(765, 256, "api · monitor 도메인", anchor="start")
@@ -179,8 +188,10 @@ label(1020, 519, "HTTP 8000", anchor="start")
 arrow((612, 598), (612, 548))
 label(622, 585, "외부 송신 443", anchor="start")
 arrow((530, 510), (485, 510))
-arrow((415, 510), (350, 510), (350, 645), (310, 645))
-arrow((350, 645), (350, 910), (310, 910))
+arrow((415, 506), (340, 506), (340, 610), (310, 610), color=PLAN, dash="8 6")
+arrow((340, 610), (340, 704), (310, 704), color=PLAN, dash="8 6")
+arrow((415, 534), (372, 534), (372, 808), (310, 808))
+arrow((372, 808), (372, 935), (310, 935))
 
 # --- 퍼블릭 ---
 box(530, 375, 1395, 440, "#8C4FFF", width=2)
@@ -267,10 +278,10 @@ arrow((930, 1247), (1873, 1247), (1873, 683), (1850, 683))
 arrow((1873, 788), (1850, 788))
 arrow((1873, 895), (1850, 895))
 label(1235, 1238, "이미지 push · 배포 번들 업로드 · 배포 명령")
-arrow((175, 1174), (175, 970))
-label(175, 1080, "배포 결과")
-arrow((40, 1247), (18, 1247), (18, 402), (40, 402))
-label(28, 800, "Vercel Git 연동 배포", anchor="start")
+arrow((175, 1174), (175, 980))
+label(175, 1120, "배포 결과")
+arrow((40, 1247), (18, 1247), (18, 362), (40, 362))
+label(28, 1050, "Vercel Git 연동 배포", anchor="start")
 
 # --- 범례 ---
 arrow((44, 1356), (92, 1356))
