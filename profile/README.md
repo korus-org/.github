@@ -47,7 +47,7 @@
 | **모니터링** | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white) ![Loki](https://img.shields.io/badge/Loki-F2A900?style=flat-square&logo=grafana&logoColor=white) ![Alloy](https://img.shields.io/badge/Alloy-FD6F00?style=flat-square&logo=grafana&logoColor=white) ![postgres_exporter](https://img.shields.io/badge/postgres__exporter-E6522C?style=flat-square&logo=prometheus&logoColor=white) |
 | **CI/CD · 보안** | ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![GitHub OIDC](https://img.shields.io/badge/GitHub%20OIDC-181717?style=flat-square&logo=github&logoColor=white) ![TFLint](https://img.shields.io/badge/TFLint-5C4EE5?style=flat-square&logo=terraform&logoColor=white) ![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=flat-square&logo=trivy&logoColor=white) ![ShellCheck](https://img.shields.io/badge/ShellCheck-4EAA25?style=flat-square&logo=shell&logoColor=white) |
 | **현장 장치** *(추가 예정)* | ![라즈베리 파이 온습도 측정](https://img.shields.io/badge/Raspberry%20Pi%20%EC%98%A8%EC%8A%B5%EB%8F%84%20%EC%B8%A1%EC%A0%95-A22846?style=flat-square&logo=raspberrypi&logoColor=white) |
-| **협업** | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) ![Notion](https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white) ![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white) |
+| **협업 · 작업 추적** | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) ![Notion](https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white) ![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white) |
 
 **AWS 서비스** (Terraform 코드 기준)
 
@@ -79,7 +79,9 @@
 
 ## 전체 시스템 아키텍처
 
-[![KORUS 시스템 아키텍처: VPC 안의 퍼블릭, 프라이빗, 격리 DB 서브넷과 외부 서비스 연결](https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/architecture.png)](https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/architecture.png)
+### 서비스 아키텍처
+
+[![KORUS 서비스 아키텍처: VPC 안의 퍼블릭, 프라이빗, 격리 DB 서브넷과 외부 서비스 연결](https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/architecture.png)](https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/architecture.png)
 
 이미지를 누르면 크게 볼 수 있습니다.
 
@@ -87,7 +89,15 @@
 - **예정 기능(점선)**: 프론트엔드와 백엔드 API 연동, RAG에 쓸 Claude API와 OpenAI(ChatGPT) API 연동, 라즈베리 파이를 이용한 현장 온습도 측정, 로컬 LLM PC
 - **로컬 LLM PC(예정)**: 클라우드 밖 PC에서 Qwen 계열 모델(모델 미정)을 실행해 일부 API에만 쓰는 선택 기능입니다. 서빙 도구 후보는 Ollama입니다. PC의 워커가 ALB에 mTLS로 먼저 접속해 작업을 받아 가므로 PC에 인바운드 포트를 열지 않습니다.
 - **네트워크 격리**: Public(ALB/NAT) · Private App(EC2 ASG/모니터링) · Isolated DB(RDS) 3계층으로 분리하고, 보안 그룹 체이닝과 SSM(SSH 22 제거)을 적용합니다.
-- **관측 및 알림**: 앱 서버의 `Grafana Alloy`가 JSON 로그를 전용 모니터링 서버(`Prometheus` · `Grafana` · `Loki`)로 전송하며, 배포 결과와 서버 장애·복구 알림을 Discord로 자동 발송합니다.
+- **관측 및 알림**: 앱 서버의 `Grafana Alloy`가 JSON 로그를 전용 모니터링 서버(`Prometheus` · `Grafana` · `Loki`)로 전송하며, 서버 장애·복구 알림을 Discord로 자동 발송합니다.
+
+### 개발 · 배포 · 협업 흐름
+
+[![KORUS 개발 · 배포 · 협업 흐름: 세 저장소에서 GitHub Actions를 거쳐 Vercel, AWS, Discord, Notion으로 이어지는 연결](https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/dev-workflow.png)](https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/dev-workflow.png)
+
+- **프론트엔드 배포**: Vercel Git 연동으로 배포하고 결과를 Discord로 알립니다.
+- **백엔드 · 인프라 배포**: GitHub OIDC로 AWS에 로그인해 배포하는 워크플로가 있습니다. AWS 설정 전이라 지금은 건너뜁니다(점선).
+- **협업 · 작업 추적**: 세 저장소의 이슈와 PR은 Notion 작업 현황에, 백엔드 API 명세는 `develop`에 반영될 때 Notion API 명세에 자동으로 동기화합니다.
 
 ---
 
