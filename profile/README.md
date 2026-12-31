@@ -32,27 +32,55 @@
 
 ---
 
+## 기술 스택
+
+| 분야 | 기술 |
+| :--- | :--- |
+| **프론트엔드** | ![React 19](https://img.shields.io/badge/React%2019-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript 7](https://img.shields.io/badge/TypeScript%207-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Vite 8](https://img.shields.io/badge/Vite%208-646CFF?style=flat-square&logo=vite&logoColor=white) ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS%204-0EA5E9?style=flat-square&logo=tailwindcss&logoColor=white) ![React Router 8](https://img.shields.io/badge/React%20Router%208-CA4245?style=flat-square&logo=reactrouter&logoColor=white) ![TanStack Query 5](https://img.shields.io/badge/TanStack%20Query%205-FF4154?style=flat-square&logo=reactquery&logoColor=white) ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white) ![Node.js 24](https://img.shields.io/badge/Node.js%2024-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white) ![npm](https://img.shields.io/badge/npm-CB3837?style=flat-square&logo=npm&logoColor=white) |
+| **프론트엔드 품질** | ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white) ![Testing Library](https://img.shields.io/badge/Testing%20Library-E33332?style=flat-square&logo=testinglibrary&logoColor=white) ![Oxlint](https://img.shields.io/badge/Oxlint-0F766E?style=flat-square&logo=oxc&logoColor=white) ![Prettier](https://img.shields.io/badge/Prettier-1A2B34?style=flat-square&logo=prettier&logoColor=white) |
+| **백엔드** | ![Python 3.13](https://img.shields.io/badge/Python%203.13-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Uvicorn](https://img.shields.io/badge/Uvicorn-499848?style=flat-square&logo=gunicorn&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white) ![SQLAlchemy 2](https://img.shields.io/badge/SQLAlchemy%202-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white) ![Alembic](https://img.shields.io/badge/Alembic-6B7280?style=flat-square) ![Psycopg 3](https://img.shields.io/badge/Psycopg%203-336791?style=flat-square&logo=postgresql&logoColor=white) ![HTTPX](https://img.shields.io/badge/HTTPX-2563EB?style=flat-square) ![Boto3](https://img.shields.io/badge/Boto3-E7820A?style=flat-square) ![structlog](https://img.shields.io/badge/structlog-B45309?style=flat-square) ![NAVER CLOVA OCR](https://img.shields.io/badge/NAVER%20CLOVA%20OCR-03C75A?style=flat-square&logo=naver&logoColor=white) |
+| **백엔드 품질** | ![uv](https://img.shields.io/badge/uv-DE5FE9?style=flat-square&logo=uv&logoColor=white) ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Ruff](https://img.shields.io/badge/Ruff-30173D?style=flat-square&logo=ruff&logoColor=white) |
+| **데이터베이스** | ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL%2016-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![pgvector](https://img.shields.io/badge/pgvector-336791?style=flat-square&logo=postgresql&logoColor=white) |
+| **인프라** | ![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square&logo=docker&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white) |
+| **모니터링** | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white) ![Loki](https://img.shields.io/badge/Loki-F2A900?style=flat-square&logo=grafana&logoColor=white) ![Alloy](https://img.shields.io/badge/Alloy-FD6F00?style=flat-square&logo=grafana&logoColor=white) ![postgres_exporter](https://img.shields.io/badge/postgres__exporter-E6522C?style=flat-square&logo=prometheus&logoColor=white) |
+| **CI/CD · 보안** | ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![GitHub OIDC](https://img.shields.io/badge/GitHub%20OIDC-181717?style=flat-square&logo=github&logoColor=white) ![TFLint](https://img.shields.io/badge/TFLint-5C4EE5?style=flat-square&logo=terraform&logoColor=white) ![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=flat-square&logo=trivy&logoColor=white) ![ShellCheck](https://img.shields.io/badge/ShellCheck-4EAA25?style=flat-square&logo=shell&logoColor=white) |
+| **협업** | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) ![Notion](https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white) ![Discord](https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white) |
+
+**AWS 서비스** (Terraform 코드 기준)
+
+<table>
+  <tr>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-vpc.svg" width="44" height="44" alt=""><br>VPC</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-ec2.svg" width="44" height="44" alt=""><br>EC2</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-auto-scaling.svg" width="44" height="44" alt=""><br>Auto Scaling</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-elb.svg" width="44" height="44" alt=""><br>ALB</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-rds.svg" width="44" height="44" alt=""><br>RDS</td>
+  </tr>
+  <tr>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-s3.svg" width="44" height="44" alt=""><br>S3</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-ecr.svg" width="44" height="44" alt=""><br>ECR</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-route53.svg" width="44" height="44" alt=""><br>Route 53</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-acm.svg" width="44" height="44" alt=""><br>ACM</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-iam.svg" width="44" height="44" alt=""><br>IAM</td>
+  </tr>
+  <tr>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-ssm.svg" width="44" height="44" alt=""><br>Systems Manager</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-secrets-manager.svg" width="44" height="44" alt=""><br>Secrets Manager</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-cloudwatch.svg" width="44" height="44" alt=""><br>CloudWatch</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-sns.svg" width="44" height="44" alt=""><br>SNS</td>
+    <td align="center" width="150"><img src="https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/icons/aws-budgets.svg" width="44" height="44" alt=""><br>Budgets</td>
+  </tr>
+</table>
+
+---
+
 ## 전체 시스템 아키텍처
 
-```mermaid
-flowchart LR
-    user["사용자 브라우저"] -->|"HTTPS"| vercel["Vercel CDN<br/>www.korusrag.me"]
-    user -->|"HTTPS (Route 53 + ACM)"| alb["AWS Public ALB"]
+[![KORUS 시스템 아키텍처: VPC 안의 퍼블릭, 프라이빗, 격리 DB 서브넷과 외부 서비스 연결](https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/architecture.png)](https://raw.githubusercontent.com/korus-org/.github/main/profile/assets/architecture.png)
 
-    subgraph aws["AWS VPC (2 AZ · 3계층 서브넷 격리)"]
-        alb -->|"api.korusrag.me (:8000)"| app["Private App ASG<br/>FastAPI + Grafana Alloy"]
-        alb -->|"monitor.korusrag.me (:3000)"| mon["Private Monitoring EC2<br/>Prometheus · Grafana · Loki"]
-        mon -->|"/metrics 수집"| app
-        app -->|"JSON 로그 전송"| mon
-        app -->|"TLS 5432"| rds[("Isolated DB<br/>PostgreSQL 16 + pgvector")]
-        app -->|"S3 Endpoint"| s3[("Private S3<br/>원본 문서 · 배포 번들")]
-    end
+이미지를 누르면 크게 볼 수 있습니다.
 
-    gha["GitHub Actions (3 Repos)"] -->|"OIDC · ECR · SSM"| aws
-    gha -->|"배포 알림"| discord["Discord 팀 채널"]
-    mon -->|"장애·복구 알림"| discord
-```
-
+- **현재 상태**: 프론트엔드 시연 화면은 운영 중입니다. AWS 서버 환경은 Terraform 코드까지 작성했고 아직 배포하지 않았습니다. 프론트엔드와 백엔드 API는 연동 예정입니다(점선).
 - **네트워크 격리**: Public(ALB/NAT) · Private App(EC2 ASG/모니터링) · Isolated DB(RDS) 3계층으로 분리하고, 보안 그룹 체이닝과 SSM(SSH 22 제거)을 적용합니다.
 - **관측 및 알림**: 앱 서버의 `Grafana Alloy`가 JSON 로그를 전용 모니터링 서버(`Prometheus` · `Grafana` · `Loki`)로 전송하며, 배포 결과와 서버 장애·복구 알림을 Discord로 자동 발송합니다.
 
