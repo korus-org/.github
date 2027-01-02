@@ -1,0 +1,39 @@
+# 이슈와 PR의 제목·본문 체크박스에 맞춰 라벨을 붙입니다.
+# 규칙은 korus-backend, korus-frontend와 같은 .github/scripts/label-by-title.js에 있습니다.
+name: 자동 라벨
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  label:
+    # 만들 때와 제목·본문을 고칠 때만 실행합니다.
+    if: >-
+      github.actor != 'dependabot[bot]' &&
+      (
+        github.event.action == 'opened' ||
+        github.event.changes.title || github.event.changes.body
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const labelByTitle = require('./.github/scripts/label-by-title.js');
+            await labelByTitle({ github, context, core });
