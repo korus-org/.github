@@ -18,7 +18,7 @@
 **KORUS**는 KOLAS 공인 시험기관의 실무자와 책임자가 **규정 검색(RAG)**, **시험 기록·측정값 OCR 추출 및 검증**, **불확도 계산·성적서 초안 작성**, **규정 개정안 검토·승인 워크플로**를 안전하고 일관되게 처리할 수 있도록 돕는 AI 기반 업무 플랫폼입니다.
 
 - **시연 페이지**: [https://www.korusrag.me](https://www.korusrag.me) *(현재 프론트엔드 시연 화면 운영 중)*
-- **아키텍처 원칙**: 프론트엔드·백엔드·인프라를 3개 저장소로 분리하고, GitHub OIDC와 AWS 관리형 리소스(ECR · S3 · SSM)를 통해 느슨하게 결합합니다.
+- **아키텍처 원칙**: 프론트엔드·백엔드·인프라·쿠버네티스 배포 선언을 4개 저장소로 분리하고, GitHub OIDC와 AWS 관리형 리소스(ECR · S3 · SSM)를 통해 느슨하게 결합합니다.
 
 ---
 
@@ -29,6 +29,7 @@
 | [**`korus-frontend`**](https://github.com/korus-org/korus-frontend) | 웹 애플리케이션 UI | React 19, TypeScript 7, Vite 8, Tailwind CSS v4, React Router v8, TanStack Query v5, Axios, Vitest, `oxlint` | Vercel CDN<br>`https://www.korusrag.me` |
 | [**`korus-backend`**](https://github.com/korus-org/korus-backend) | REST API · RAG · OCR · 관측 번들 | Python 3.13, FastAPI, `uv`, SQLAlchemy, Alembic, PostgreSQL 16 + `pgvector`, CLOVA OCR, `structlog`, Ruff, pytest | AWS EC2 ASG + RDS<br>`https://api.korusrag.me` |
 | [**`korus-infra`**](https://github.com/korus-org/korus-infra) | 클라우드 인프라 IaC · 보안 · 배포 자동화 | Terraform (`>= 1.10`), AWS (VPC · ALB · ASG · RDS · S3 · ECR · SSM · Route 53/ACM), GitHub OIDC, TFLint, Trivy IaC | 4단계 State (`bootstrap` / `shared` / `dev` / `demo`)<br>`https://monitor.korusrag.me` |
+| [**`korus-gitops`**](https://github.com/korus-org/korus-gitops) *(준비 중)* | 백엔드의 쿠버네티스 배포 선언 | Helm, ArgoCD *(연동 예정)*, k3s *(적용 예정)* | 아직 배포에 사용하지 않음 |
 
 ---
 
@@ -97,7 +98,7 @@
 
 - **프론트엔드 배포**: Vercel Git 연동으로 배포하고 결과를 Discord로 알립니다.
 - **백엔드 · 인프라 배포**: GitHub OIDC로 AWS에 로그인해 배포하는 워크플로가 있습니다. AWS 설정 전이라 지금은 건너뜁니다(점선).
-- **협업 · 작업 추적**: 세 저장소의 이슈와 PR은 Notion 작업 현황에, 백엔드 API 명세는 `develop`에 반영될 때 Notion API 명세에 자동으로 동기화합니다.
+- **협업 · 작업 추적**: 프론트엔드·백엔드·인프라 저장소의 이슈와 PR은 Notion 작업 현황에, 백엔드 API 명세는 `develop`에 반영될 때 Notion API 명세에 자동으로 동기화합니다.
 
 ---
 
@@ -114,7 +115,7 @@
 
 ## 협업 및 브랜치 전략
 
-세 저장소 모두 일관된 PR·CI·자동 배포 흐름을 따릅니다.
+프론트엔드·백엔드·인프라 저장소는 일관된 PR·CI·자동 배포 흐름을 따릅니다.
 
 ```text
 작업 브랜치 (feat/*, fix/*, docs/*, chore/*)
